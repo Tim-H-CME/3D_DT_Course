@@ -1,8 +1,8 @@
 # 3D Modelling for City Digital Twins – Student Submission
-
+ 
 **Student name:** Tim Hoeijmakers
 **Student number:** 3721078
-**Area of interest / case study:** To be decided
+**Area of interest / case study:** IJssel flood twin for Stationskwartier, Kampen
 
 ## How to use this repository
 
