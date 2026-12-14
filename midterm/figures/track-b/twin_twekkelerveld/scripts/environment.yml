@@ -1,0 +1,16 @@
+# conda env create -f environment.yml, then: conda activate twin-course
+name: twin-course
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - geopandas>=1.0
+  - pyogrio
+  - shapely>=2.0
+  - pyproj
+  - rasterio>=1.3.10
+  - osmnx>=2.0
+  - requests
+  - pandas
+  - numpy
+  - matplotlib
