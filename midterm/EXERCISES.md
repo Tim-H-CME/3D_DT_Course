@@ -41,9 +41,9 @@ Blender file: [`a1_exercise1.blend`](figures/track-a/a1_exercise1.blend)
 - **What did you do?**
   I downloaded existing open 3D data for the area around the campus and looked at it in different tools. I took 3D BAG tiles (8-960-664 and 8-968-664) as OBJ files at three levels of detail (LoD1.2, LoD1.3 and LoD2.2) and imported them into Blender to compare how much detail each level gives. I also downloaded the AHN height raster tile R_34FN2 and turned it into a map image, so I could see the buildings and trees in the elevation data.
 - **What did you struggle with, and how did you solve it?**
-  The data is large and not ready to use straight away. The AHN tile alone is about 490 MB, which made it slow to open and process, and the 3D BAG tiles import as many separate objects. I had to export and import the campus buildings several times before they came into Blender at the right place and scale, which is why there are several versions of the OBJ file. Working with a smaller selection of tiles made it manageable.
+  One of the difficulties I encountered was determining the correct resolution of the heightmap in TerreSculptor. Initially, it was unclear where I could find the current resolution and which values I needed to select. I solved this by checking the status bar at the bottom of the application and selecting the closest supported resolution (2017 × 4033). I also experienced some difficulties with importing and positioning the building models in Blender. By repeating the import and export process and checking the scale and positioning, I managed to obtain the desired result.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  Very useful. 3D BAG gives ready-made building models for any Dutch area, so I don't have to model every building by hand, and AHN gives terrain and vegetation heights. I expect to use 3D BAG (probably LoD2.2) as the base layer of buildings in my final digital twin.
+  This exercise is very relevant to my own digital twin, which focuses on flood scenarios in Kampen. Accurate terrain elevation is essential for determining potential water depths and identifying vulnerable areas. The 3DBAG models can also help visualise which buildings are affected by flooding. I intend to use both AHN and 3DBAG in my final assignment. However, I expect LoD1.2 to be sufficient for my application, as detailed roof structures add little value to the flood analysis. I would also preserve the original georeferenced elevation data for calculations to avoid losing accuracy during conversion. This exercise taught me that the required level of detail should depend on the purpose of the digital twin.
 
 ### Exercise A2: QGIS to Blender
 
@@ -51,18 +51,16 @@ Blender file: [`a1_exercise1.blend`](figures/track-a/a1_exercise1.blend)
 
 ![Exercise A2 result: QGIS map and extruded building footprint in Blender](figures/track-a/a2_result.png)
 
-![Exercise A2: map exported from QGIS](figures/track-a/a2_qgis_map.png)
-
 Files: [`a2_exercise2.qgz`](figures/track-a/a2_exercise2.qgz) (QGIS project), [`a2_exercise2.blend`](figures/track-a/a2_exercise2.blend) (Blender file)
 
 **Reflection**
 
 - **What did you do?**
-  In QGIS I made a footprint for a building on campus with a buffer and a difference operation, so the footprint has an inner courtyard, and I added a path leading to it. I exported the OpenStreetMap background as a georeferenced image (with a world file) and brought both the image and the shapefiles into Blender with the BlenderGIS add-on, so the footprint sits in the right place on the map.
+  In this exercise, I designed a new building on the University of Twente campus using QGIS. I created a building footprint and used the Buffer and Difference tools to create an inner courtyard containing water. I also connected this water feature to the existing water network. Afterwards, I exported both layers as shapefiles and imported them into Blender using the BlenderGIS add-on, where I turned the 2D building footprint into a 3D model.
 - **What did you struggle with, and how did you solve it?**
-  The hardest part was getting QGIS and Blender to agree on location and scale. Blender has no idea of coordinate systems, so it only worked once the BlenderGIS add-on was installed from its zip file and the map image was exported together with its world file. After that the footprint lined up with the map.
+  I struggled with connecting the different water polygons correctly. Initially, I could not find the snapping tool in QGIS, which turned out to be hidden in a separate toolbar. In Blender, merging the vertices was also confusing because the operation did not seem to change anything visually. I learned that vertices can have exactly the same coordinates while still being separate points. Using the Merge by Distance function and checking the number of removed vertices helped me understand how to verify whether the operation was successful.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  This workflow connects the GIS data with the 3D model, which is the core of a city digital twin. I will probably use it in my final to prepare and check data in QGIS before taking it into Blender, for example to place my own buildings or objects on the correct location.
+  This exercise was useful for understanding how 2D geographical data can be converted into 3D objects. For my flood digital twin in Kampen, the QGIS tools are particularly relevant for processing building footprints, water surfaces and other geographical features. However, manually modelling every building in Blender would be too time-consuming for an entire neighbourhood. I therefore expect to use existing 3DBAG models and automated data processing for my final assignment. I will mainly apply the knowledge gained about spatial accuracy, coordinate systems and preparing geometries for 3D visualisation.
 
 ### Exercise A3: 3D building in Blender
 
@@ -77,7 +75,7 @@ Files: [`a3_exercise3.blend`](figures/track-a/a3_exercise3.blend), [`a3_exercise
 - **What did you do?**
   Starting from the footprint of exercise A2, I modelled the building in 3D in Blender. I extruded the footprint to the building height, split the facades into floors and windows, added the raised parts on the roof, and gave the walls, windows and roof their own materials. I exported the result as FBX so it can be used in other programs.
 - **What did you struggle with, and how did you solve it?**
-  Getting a regular pattern of windows on all the angled facades took the most time. Modelling every window by hand was too slow, so I used Blender's edit tools (loop cuts and inset/extrude of faces) to make the windows in one go per facade. Keeping the geometry clean so the materials were applied to the right faces also took a few tries.
+  GI initially struggled with assigning materials because the colours were not visible in the viewport. I solved this by switching to Material Preview and assigning materials to selected faces. Creating individual window frames was also challenging, as the inset tool initially only created an outer border around the entire selection. Enabling the Individual setting solved this problem. Additionally, irregularities in the mesh made it difficult to subdivide walls evenly. I learned that removing vertices can affect connected geometry and that additional cuts can help resolve these issues.
 - **How useful is it for your own digital twin? Will you use it in your final?**
   Detailed modelling by hand takes a lot of time, so I won't model a whole neighbourhood this way. It is useful for one or two key buildings where open data like 3D BAG does not give enough detail. I may use it in my final for a landmark building that needs more detail than the rest.
 
@@ -92,9 +90,9 @@ Files: [`a4_exercise4.qgz`](figures/track-a/a4_exercise4.qgz) (QGIS project), [`
 **Reflection**
 
 - **What did you do?**
-  I made a 3D model of a larger area straight from OpenStreetMap. I selected the area, imported the OSM buildings and roads into Blender with the BlenderGIS add-on, and extruded the buildings to get a quick 3D city model. I exported the result as FBX so it can be used in Twinmotion in the next exercise.
+  In this exercise, I used OpenStreetMap data to create a 3D representation of the road network around the University of Twente. Using QGIS, I selected and classified different road types, including primary roads, residential roads, cycle paths and footpaths. I applied different buffer distances to give each road type a realistic width. Afterwards, I exported the different layers as shapefiles and imported them into Blender to prepare the network for 3D modelling.
 - **What did you struggle with, and how did you solve it?**
-  OSM data is not complete: many buildings have no height information, so they all get a default height, and some areas have few buildings mapped. The import also brings in a lot of roads and paths at once. I kept the selected area limited so Blender stayed responsive, and accepted the default heights for this exercise.
+  Initially, I struggled with understanding the purpose of buffering and how to select specific road types using expressions in QGIS. I also accidentally updated the attributes of all 1,282 features instead of only the 21 selected features. I solved this by resetting the attribute column and using the Update Selected function. During this process, I learned the difference between selecting features and editing their attributes. I also experienced some difficulties exporting shapefiles and entering Edit Mode in Blender. These issues helped me become more familiar with file management and object selection in both programs.
 - **How useful is it for your own digital twin? Will you use it in your final?**
   OSM is a fast way to get the context of an area, especially roads, which 3D BAG doesn't have. For buildings I would rather use 3D BAG because it has measured heights. In my final I may use OSM for the road network and surrounding context and 3D BAG for the buildings.
 
@@ -109,11 +107,11 @@ The Twinmotion project file itself (about 700 MB) is too large for GitHub.
 **Reflection**
 
 - **What did you do?**
-  I imported the 3D model into Twinmotion and turned it into a realistic visualisation. I applied materials, added vegetation and context, set the lighting, and rendered a short video that moves through the scene.
+ In this exercise, I combined the results of the previous exercises into a 3D visualisation of the University of Twente campus using Twinmotion. I imported the terrain, road network, existing buildings and my own building model. I applied materials, modified the terrain, added water and vegetation, and created a video to showcase the final environment.
 - **What did you struggle with, and how did you solve it?**
-  The files get very large: the Twinmotion project is almost 700 MB and the first video export was over 180 MB. That is too big for GitHub, so I exported a shorter, smaller video (59 MB) to hand in. Getting a smooth camera path for the video also took a few attempts.
+  One of the main difficulties was assigning different materials to the imported buildings. Initially, all buildings shared the same placeholder material, causing every surface to change simultaneously. I investigated the material assignments and resolved the issue by correcting the import. Additionally, the Twinmotion version used in the instructions differed from my version, making it difficult to locate certain tools, such as terrain sculpting. I solved this by exploring the properties panel and consulting additional documentation.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  Twinmotion makes results look good and is easy to understand for people without a GIS background, such as residents or decision makers. It is less useful for analysis, because the data behind the model is lost. I will probably use it for the final video of my digital twin.
+  I found Twinmotion particularly useful for creating realistic visualisations and communicating spatial information to stakeholders. However, manually adding vegetation and modifying terrain can be time-consuming and may introduce differences from the real-world situation. For my own digital twin, the usefulness of Twinmotion depends on the intended use case. Since my main interest lies in the functional and analytical capabilities of a digital twin, I would primarily consider using Twinmotion for the final presentation and visualisation of the model.
 
 ---
 
@@ -144,7 +142,7 @@ Answers to the 20 exercise questions: [`b1_answers.md`](figures/track-b/b1_answe
 - **What did you do?**
   I built a small digital twin of the neighbourhood Twekkelerveld in Enschede from open data only. Python scripts download the official CBS neighbourhood boundary, the BAG buildings and 3D BAG heights, AHN elevation data, PVGIS solar data and OpenStreetMap bus stops and charging points. They combine three domains in one building table: energy (estimated gas demand and rooftop solar potential), ecology (tree canopy within 25 m, from AHN) and mobility (distance to the nearest bus stop). Every column is labelled with its provenance class (registered, measured, modelled, derived or assumed). In QGIS I styled the result as a map of building opportunity scores and looked at it in a 3D map view.
 - **What did you struggle with, and how did you solve it?**
-  Setting up the Python environment with the geospatial packages took time before the scripts would run. The bigger challenge was understanding why the datasets don't line up perfectly: only 87.5% of buildings had a 3D BAG height, mostly new buildings built after the laser scan, and my dwelling count (2,385) was slightly higher than the CBS figure (2,351). Checking individual buildings in QGIS and reading `figures_of_record.json` helped me explain these differences instead of just accepting the numbers. Testing the tree height threshold (2 m instead of 3 m raised canopy cover from 8.5% to 11.5%) showed how much an assumption changes the outcome.
+  When I lowered the canopy height threshold from 3 m to 2 m, Python could not overwrite the canopy raster because QGIS still had it open. I closed QGIS, reran the script, and found that estimated canopy cover rose from 8.5% to 11.5%. I then restored the 3 m threshold before exporting the final results. I also found that my first map was hard to read. Replacing the solid boundary fill with a thin outline and removing the busy basemap made the differences between buildings easier to see.
 - **How useful is it for your own digital twin? Will you use it in your final?**
   Very useful. The approach of linking datasets through one "spine" (area code, building ID, coordinate system and date) and recording the provenance of every number is something I want to use in my final digital twin. The scripts can be pointed at another neighbourhood by changing the neighbourhood code, so I can reuse them for my own case study area.
 
